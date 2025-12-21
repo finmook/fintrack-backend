@@ -1,21 +1,42 @@
 package com.nif.fintrack.controllers;
 
 import com.nif.fintrack.dtos.TransactionDto;
+import com.nif.fintrack.models.Transaction;
+import com.nif.fintrack.models.User;
 import com.nif.fintrack.repositories.TransactionRepository;
+import com.nif.fintrack.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 public class TransactionController {
     @Autowired
     private TransactionRepository transactionRepository;
 
-    @GetMapping("/transaction/{id}")
-    public List<TransactionDto> getTransactions(){
-        return transactionRepository.getTransactions().stream().map(transaction->new TransactionDto(transaction)).toList();
+
+    @Autowired
+    private UserRepository userRepository;
+    @GetMapping("/transaction/{userId}")
+    public List<TransactionDto> getTransactionsById(@PathVariable UUID userId){
+
+        return transactionRepository.findByUser_Id(userId).stream().map(transaction -> new TransactionDto(
+                transaction.getAmount(),
+                transaction.getType(),
+                transaction.getCategory(),
+                transaction.getDate(),
+                transaction.getDescription()
+        )).toList();
+    }
+
+    @PostMapping("/transaction")
+    public String createTransaction(@RequestBody TransactionDto transactionDto){
+        User user=userRepository.findByEmail("nif@gmail.com").orElseThrow(() -> new RuntimeException("User not found"));;
+        transactionRepository.save(new Transaction(transactionDto.getAmount(),transactionDto.getType(),transactionDto.getCategory(),transactionDto.getDate(),transactionDto.getDescription(),user));
+        return "saved transaction.";
     }
 
 

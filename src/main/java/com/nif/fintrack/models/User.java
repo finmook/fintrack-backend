@@ -4,15 +4,18 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.util.UUID;
 @Entity
-@Table(name="User")
+@Table(name="users")
 public class User {
 
 
     @Id
-    private String id;
+    @GeneratedValue
+    @UuidGenerator
+    private UUID id;
     private String name;
     private String email;
 
@@ -21,13 +24,7 @@ public class User {
         this.name = name;
         this.email = email;
     }
-    public User(String id, String name, String email) {
-        this.id = id;
-        this.name=name;
-        this.email = email;
-    }
-
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 

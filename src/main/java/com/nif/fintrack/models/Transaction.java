@@ -3,6 +3,7 @@ package com.nif.fintrack.models;
 
 import com.nif.fintrack.models.enums.TransactionType;
 import jakarta.persistence.*;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,40 +15,29 @@ public class Transaction {
 
 
     @Id
-    private String id;
+    @GeneratedValue
+    @UuidGenerator
+    private UUID id;
 
+    @Column(nullable = false)
     private BigDecimal amount;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TransactionType type;
 
     private String category;
     private LocalDate date;
 
     private String description;
+
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
     public Transaction() {}
     public Transaction(
-            String id,
-            BigDecimal amount,
-            TransactionType type,
-            String category,
-            LocalDate date,
-            String description,
-            User user
-    ) {
-        this.id=id;
-        this.amount = amount;
-        this.type = type;
-        this.category = category;
-        this.date = date;
-        this.description = description;
-        this.user = user;
-    }
-    public Transaction(
             BigDecimal amount,
             TransactionType type,
             String category,
@@ -62,7 +52,7 @@ public class Transaction {
         this.description = description;
         this.user = user;
     }
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -106,11 +96,6 @@ public class Transaction {
         this.description = description;
     }
 
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
+    public User getUser(){
+    return user;}
 }

@@ -2,6 +2,8 @@ package com.nif.fintrack.dtos;
 
 import com.nif.fintrack.models.Transaction;
 import com.nif.fintrack.models.enums.TransactionType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -9,7 +11,7 @@ import java.util.UUID;
 
 public class TransactionDto {
 
-    private String id;
+    private UUID id;
     private BigDecimal amount;
     private TransactionType type;   // INCOME / EXPENSE
     private String category;
@@ -18,15 +20,19 @@ public class TransactionDto {
 
     // getters & setters
     public TransactionDto(){}
-    public TransactionDto(Transaction t) {
-        this.id = t.getId();
-        this.amount = t.getAmount();
-        this.type = t.getType();
-        this.category = t.getCategory();
-        this.date = t.getDate();
-        this.description = t.getDescription();
+    public TransactionDto(BigDecimal amount,
+                          TransactionType type,
+                          String category,
+                          LocalDate date,
+                          String description) {
+
+        this.amount = amount;
+        this.type = type;
+        this.category = category;
+        this.date = date;
+        this.description = description;
     }
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
