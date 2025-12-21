@@ -11,9 +11,9 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    @Value("${jwt.secret:somesecret")
+    @Value("${jwt.secret:somesecret}")
     private String secret;
-    @Value("${jwt.expiration:86400000")
+    @Value("${jwt.expiration:86400000}")
     private Long expiration;
 
     private SecretKey getSigningKey(){
@@ -34,8 +34,22 @@ public class JwtUtil {
 
     public boolean isTokenValid(String token){
         try{
-            Claims claims=Jwts.parser().verifyWith(getSigningKey()).build().parseSignedClaims(token).getPayload();
+            Jwts.parser().verifyWith(getSigningKey()).build().parseSignedClaims(token).getPayload();
+            return true;
+        }catch(Exception e){
+            return false;
+        }
+    }
+
+    public boolean isTokenExpired(String token){
+        try{
+            Claims claims=Jwts.parser()
+                    .verifyWith(getSigningKey())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
             return claims.getExpiration().before(new Date());
+
         }catch(Exception e){
             return true;
         }
