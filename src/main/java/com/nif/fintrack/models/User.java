@@ -1,9 +1,6 @@
 package com.nif.fintrack.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.util.UUID;
@@ -15,8 +12,14 @@ public class User {
     @GeneratedValue
     @UuidGenerator
     private UUID id;
+
+    @Column(nullable = false)
     private String name;
+
+    @Column(nullable = false,unique = true)
     private String email;
+
+    @Column(nullable = false)
     private String password;
 
     public User(){}

@@ -1,12 +1,19 @@
 package com.nif.fintrack.dtos;
 
+import jakarta.validation.constraints.NotBlank;
+
 import java.util.UUID;
 
 public class UserDto {
     private UUID id;
+
+    @NotBlank(message = "Name is required")
     private String name;
+
+    @NotBlank(message = "Email is required")
     private String email;
 
+    @NotBlank(message = "Password is required")
     private String password;
 
     public UserDto(){}

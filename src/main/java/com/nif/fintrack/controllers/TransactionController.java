@@ -5,6 +5,7 @@ import com.nif.fintrack.models.Transaction;
 import com.nif.fintrack.models.User;
 import com.nif.fintrack.repositories.TransactionRepository;
 import com.nif.fintrack.repositories.UserRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +22,7 @@ public class TransactionController {
     @Autowired
     private UserRepository userRepository;
     @GetMapping("/transaction/{userId}")
-    public List<TransactionDto> getTransactionsById(@PathVariable UUID userId){
+    public List<TransactionDto> getTransactionsById(@Valid @PathVariable UUID userId){
 
         return transactionRepository.findByUser_Id(userId).stream().map(transaction -> new TransactionDto(
                 transaction.getAmount(),
@@ -33,7 +34,7 @@ public class TransactionController {
     }
 
     @PostMapping("/transaction")
-    public String createTransaction(@RequestBody TransactionDto transactionDto){
+    public String createTransaction(@Valid @RequestBody TransactionDto transactionDto){
         User user=userRepository.findByEmail("nif@gmail.com").orElseThrow(() -> new RuntimeException("User not found"));
         transactionRepository.save(new Transaction(transactionDto.getAmount(),transactionDto.getType(),transactionDto.getCategory(),transactionDto.getDate(),transactionDto.getDescription(),user));
         return "saved transaction.";
@@ -41,7 +42,7 @@ public class TransactionController {
 
 
     @PutMapping("/transaction/{transactionId}")
-    public String updateTransaction(@PathVariable UUID transactionId,@RequestBody Transaction transactionDto){
+    public String updateTransaction(@Valid @PathVariable UUID transactionId,@RequestBody Transaction transactionDto){
         Transaction t = transactionRepository.findById(transactionId)
                 .orElseThrow(() -> new RuntimeException("Transaction not found"));
 
@@ -56,7 +57,7 @@ public class TransactionController {
     }
 
     @DeleteMapping("/transaction/{transactionId}")
-    public String deleteTransaction(@PathVariable UUID transactionId){
+    public String deleteTransaction(@Valid @PathVariable UUID transactionId){
         if (!transactionRepository.existsById(transactionId)) {
             throw new RuntimeException("Transaction not found");
         }
