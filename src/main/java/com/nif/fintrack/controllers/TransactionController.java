@@ -34,10 +34,36 @@ public class TransactionController {
 
     @PostMapping("/transaction")
     public String createTransaction(@RequestBody TransactionDto transactionDto){
-        User user=userRepository.findByEmail("nif@gmail.com").orElseThrow(() -> new RuntimeException("User not found"));;
+        User user=userRepository.findByEmail("nif@gmail.com").orElseThrow(() -> new RuntimeException("User not found"));
         transactionRepository.save(new Transaction(transactionDto.getAmount(),transactionDto.getType(),transactionDto.getCategory(),transactionDto.getDate(),transactionDto.getDescription(),user));
         return "saved transaction.";
     }
+
+
+    @PutMapping("/transaction/{transactionId}")
+    public String updateTransaction(@PathVariable UUID transactionId,@RequestBody Transaction transactionDto){
+        Transaction t = transactionRepository.findById(transactionId)
+                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+
+        t.setAmount(transactionDto.getAmount());
+        t.setType(transactionDto.getType());
+        t.setCategory(transactionDto.getCategory());
+        t.setDate(transactionDto.getDate());
+        t.setDescription(transactionDto.getDescription());
+
+        transactionRepository.save(t);
+        return "updated transaction";
+    }
+
+    @DeleteMapping("/transaction/{transactionId}")
+    public String deleteTransaction(@PathVariable UUID transactionId){
+        if (!transactionRepository.existsById(transactionId)) {
+            throw new RuntimeException("Transaction not found");
+        }
+        transactionRepository.deleteById(transactionId);
+        return "deleted successfully";
+    }
+
 
 
 }
