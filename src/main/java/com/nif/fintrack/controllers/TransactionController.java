@@ -5,6 +5,7 @@ import com.nif.fintrack.models.Transaction;
 import com.nif.fintrack.models.User;
 import com.nif.fintrack.repositories.TransactionRepository;
 import com.nif.fintrack.repositories.UserRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -34,8 +35,9 @@ public class TransactionController {
     }
 
     @PostMapping("/transaction")
-    public String createTransaction(@Valid @RequestBody TransactionDto transactionDto){
-        User user=userRepository.findByEmail("nif@gmail.com").orElseThrow(() -> new RuntimeException("User not found"));
+    public String createTransaction(@Valid @RequestBody TransactionDto transactionDto, HttpServletRequest request){
+        String email = (String) request.getAttribute("email");
+        User user=userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
         transactionRepository.save(new Transaction(transactionDto.getAmount(),transactionDto.getType(),transactionDto.getCategory(),transactionDto.getDate(),transactionDto.getDescription(),user));
         return "saved transaction.";
     }
@@ -64,6 +66,7 @@ public class TransactionController {
         transactionRepository.deleteById(transactionId);
         return "deleted successfully";
     }
+
 
 
 

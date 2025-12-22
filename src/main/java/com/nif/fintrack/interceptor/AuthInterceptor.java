@@ -17,12 +17,12 @@ public class AuthInterceptor implements HandlerInterceptor {
     }
 
     public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,@NonNull Object hanler) throws Exception{
-        String authHeader=request.getHeader("Authorizatoin");
+        String authHeader=request.getHeader("Authorization");
         if(authHeader==null||!authHeader.startsWith("Bearer ")){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Unauthorized Header");
         }
         String token = authHeader.substring(7);
-        if(!jwtUtil.isTokenExpired(token)){
+        if(jwtUtil.isTokenExpired(token)){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Unauthorized token expired");
         }
         if(!jwtUtil.isTokenValid(token)){
