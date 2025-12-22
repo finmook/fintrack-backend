@@ -8,10 +8,13 @@ public class LoginRequestDto {
     private String email;
     @NotBlank(message = "password is required.")
     private String password;
-    public LoginRequestDto(){}
-    public LoginRequestDto(String email,String password){
-        this.email=email;
-        this.password=password;
+
+    public LoginRequestDto() {
+    }
+
+    public LoginRequestDto(String email, String password) {
+        this.email = email;
+        this.password = password;
     }
 
     public String getEmail() {
@@ -29,6 +32,6 @@ public class LoginRequestDto {
     public void setPassword(String password) {
         this.password = password;
     }
-
-
 }
+
+

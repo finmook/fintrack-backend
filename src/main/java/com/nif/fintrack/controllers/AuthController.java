@@ -54,6 +54,6 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid email or Invalid password");
         }
         String token= jwtUtil.generateToken(user.getEmail());
-        return new LoginResponseDto(user.getEmail(),token,"Login successful");
+        return new LoginResponseDto(user.getId(),user.getEmail(),token,"Login successful");
     }
 }

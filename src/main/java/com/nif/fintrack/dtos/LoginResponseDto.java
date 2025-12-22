@@ -2,15 +2,18 @@ package com.nif.fintrack.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.UUID;
+
 public class LoginResponseDto {
     private String token;
     private String message;
 
     private String email;
-
+    private UUID userId;
 
     public LoginResponseDto(){}
-    public LoginResponseDto(String email,String token,String message){
+    public LoginResponseDto(UUID userId,String email,String token,String message){
+        this.userId=userId;
         this.email=email;
         this.token=token;
         this.message=message;
@@ -38,5 +41,13 @@ public class LoginResponseDto {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public void setUserId(UUID userId) {
+        this.userId = userId;
     }
 }
