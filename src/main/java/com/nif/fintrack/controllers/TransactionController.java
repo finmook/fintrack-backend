@@ -26,6 +26,7 @@ public class TransactionController {
     public List<TransactionDto> getTransactionsById(@Valid @PathVariable UUID userId){
 
         return transactionRepository.findByUser_Id(userId).stream().map(transaction -> new TransactionDto(
+                transaction.getId(),
                 transaction.getAmount(),
                 transaction.getType(),
                 transaction.getCategory(),

@@ -17,6 +17,9 @@ public class AuthInterceptor implements HandlerInterceptor {
     }
 
     public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,@NonNull Object hanler) throws Exception{
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
         String authHeader=request.getHeader("Authorization");
         if(authHeader==null||!authHeader.startsWith("Bearer ")){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Unauthorized Header");

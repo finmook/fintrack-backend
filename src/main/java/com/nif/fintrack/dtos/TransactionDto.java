@@ -20,12 +20,12 @@ public class TransactionDto {
 
     // getters & setters
     public TransactionDto(){}
-    public TransactionDto(BigDecimal amount,
+    public TransactionDto(UUID id,BigDecimal amount,
                           TransactionType type,
                           String category,
                           LocalDate date,
                           String description) {
-
+        this.id=id;
         this.amount = amount;
         this.type = type;
         this.category = category;
